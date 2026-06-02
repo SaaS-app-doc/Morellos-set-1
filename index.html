@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage-classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morello's Cakery — Brand Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;700&family=Mulish:wght@400;600;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===== ONE BRAND PALETTE: sage + cherry-wine + cream ===== */
+/* shared brand anchors */
+:root{--wine:#6B2737;--wine-deep:#511E2A;--sage:#8FB3A4;--cream:#FAF6F0}
+
+[data-theme="sage-classic"]{
+  --bg:#FAF6F0;--surface:#FFFFFF;--ink:#3A2A2E;--muted:#8A7478;
+  --brand:#7FA897;--brand-soft:#E3EDE8;--accent:#6B2737;--accent-soft:#EDDCE0;
+  --cta:#6B2737;--cta-ink:#FFFFFF;--line:#ECE3D8;--radius:14px;
+  --display:'Playfair Display',serif;--body:'Mulish',sans-serif;
+  --hero:radial-gradient(120% 130% at 80% -10%,#C6DAD0 0%,#AEC9BD 55%,#A1BEB1 100%);
+  --hero-ink:#3A2A2E;--hero-muted:#4E5A53;--hero-script:var(--accent);
+  --shadow:0 20px 55px -26px rgba(58,42,46,.4);
+}
+[data-theme="sage-modern"]{
+  --bg:#F4F7F4;--surface:#FFFFFF;--ink:#2C2024;--muted:#6E5E62;
+  --brand:#6F9C8B;--brand-soft:#DCEAE3;--accent:#732B3A;--accent-soft:#EFDDE1;
+  --cta:#732B3A;--cta-ink:#FFFFFF;--line:#E2EAE4;--radius:6px;
+  --display:'Poppins',sans-serif;--body:'Mulish',sans-serif;
+  --hero:linear-gradient(100deg,#AEC9BD 0%,#AEC9BD 57%,#9BBAAD 57.2%,#8DB0A2 100%);
+  --hero-ink:#2C2024;--hero-muted:#46524B;--hero-script:var(--accent);
+  --shadow:0 22px 58px -28px rgba(44,32,36,.42);
+}
+[data-theme="cherry-editorial"]{
+  --bg:#F6F1EC;--surface:#FFFFFF;--ink:#2E2024;--muted:#7A6A6E;
+  --brand:#8AB0A1;--brand-soft:#DEEAE4;--accent:#6B2737;--accent-soft:#E9D7DB;
+  --cta:#6B2737;--cta-ink:#FFFFFF;--line:#E8DDD3;--radius:3px;
+  --display:'Fraunces',serif;--body:'Karla',sans-serif;
+  --hero:radial-gradient(130% 130% at 78% 10%,#7E2E3D 0%,#6B2737 45%,#511E2A 100%);
+  --hero-ink:#F7EDE9;--hero-muted:#E3C8CE;--hero-script:#E7B9C1;
+  --shadow:0 24px 60px -28px rgba(46,32,36,.45);
+}
+[data-theme="sage-airy"]{
+  --bg:#FCFAF5;--surface:#FFFFFF;--ink:#40383A;--muted:#8E8487;
+  --brand:#98C0B0;--brand-soft:#E6F0EB;--accent:#7A3340;--accent-soft:#F0E2E4;
+  --cta:#7A3340;--cta-ink:#FFFFFF;--line:#EEE7DB;--radius:24px;
+  --display:'Quicksand',sans-serif;--body:'Mulish',sans-serif;
+  --hero:radial-gradient(120% 130% at 85% 0%,#CADFD5 0%,#B6D0C5 58%,#ABC8BB 100%);
+  --hero-ink:#40383A;--hero-muted:#52584F;--hero-script:var(--accent);
+  --shadow:0 20px 52px -26px rgba(64,56,58,.36);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;transition:background .4s,color .4s}
+h1,h2,h3{font-family:var(--display);line-height:1.1;font-weight:700}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--body);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--brand)}
+
+.topbar{background:var(--accent);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.04em;padding:8px 16px;font-weight:600}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .4s,border-color .4s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Parisienne',cursive;font-size:2.05rem;color:var(--accent);line-height:1}
+.logo svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:.93rem}
+.nav-links a{position:relative;padding:4px 0;color:var(--ink);opacity:.85}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--accent);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-family:var(--body);border:none;cursor:pointer;border-radius:999px;padding:13px 26px;font-size:.92rem;transition:transform .2s,box-shadow .2s}
+.btn-cta{background:var(--cta);color:var(--cta-ink);box-shadow:0 10px 24px -10px var(--cta)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px var(--cta)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--surface)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--ink)}
+
+a.order-form-btn {
+  color: #f5f9fa;        /* text colour */
+  width: 180px;          /* button width */
+  justify-content: center;
+}
+
+.hero{background:var(--hero);position:relative;overflow:hidden;transition:background .4s;color:var(--hero-ink)}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:74px 24px 88px;max-width:1140px;margin:0 auto}
+.hero .eyebrow{color:var(--hero-script)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:14px 0 8px;color:var(--hero-ink)}
+.hero .script{font-family:'Parisienne',cursive;color:var(--hero-script);font-size:clamp(3rem,7vw,5rem);display:block;line-height:.9}
+.hero p.lede{font-size:1.12rem;color:var(--hero-muted);max-width:430px;margin:18px 0 28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+[data-theme="cherry-editorial"] .hero .btn-ghost{color:var(--hero-ink);border-color:var(--hero-ink)}
+[data-theme="cherry-editorial"] .hero .btn-ghost:hover{background:var(--hero-ink);color:var(--accent)}
+.trust{display:flex;gap:22px;align-items:center;margin-top:26px;font-size:.85rem;color:var(--hero-muted);flex-wrap:wrap}
+.trust b{color:var(--hero-ink);font-size:1.15rem;font-family:var(--display)}
+.trust .star{color:var(--hero-script)}
+.hero-art{position:relative;height:420px}
+.ph{background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft));border-radius:var(--radius);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph::after{content:"📷 your photo";font-family:var(--body);font-size:.72rem;letter-spacing:.08em;color:var(--muted);opacity:.6;text-transform:uppercase}
+.hero-art .ph{position:absolute;box-shadow:var(--shadow)}
+.hero-art .p1{width:62%;height:78%;top:0;right:0}
+.hero-art .p2{width:46%;height:50%;bottom:0;left:0}
+.hero-art .badge{position:absolute;bottom:14%;right:-10px;background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:.8rem;z-index:3;border:1px solid var(--line)}
+.hero-art .badge b{color:var(--accent);font-family:var(--display);font-size:1.05rem;display:block}
+
+.fu{opacity:0;transform:translateY(18px);animation:fu .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fu{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+
+section{padding:78px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0}
+.sec-head p{color:var(--muted)}
+
+.how{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{text-align:center;padding:10px}
+.step .num{width:54px;height:54px;border-radius:50%;background:var(--brand-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.4rem;margin:0 auto 16px}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+
+.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card .ph{aspect-ratio:4/5}
+.card h3{font-size:1.15rem;margin:14px 0 2px}
+.card span{color:var(--muted);font-size:.9rem}
+.card{transition:transform .25s}
+.card:hover{transform:translateY(-5px)}
+
+.pricing .price-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.price-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;background:var(--surface)}
+.price-card .from{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.price-card .amt{font-family:var(--display);font-size:2.2rem;color:var(--accent);margin:6px 0}
+.price-card .lbl{font-weight:700}
+.price-card small{color:var(--muted)}
+.center-cta{text-align:center;margin-top:38px}
+.note-line{text-align:center;color:var(--muted);font-size:.92rem;margin-top:18px;font-style:italic}
+
+.flav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flav{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.flav .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.flav b{display:block;font-weight:700;font-size:.97rem}
+.flav small{color:var(--muted)}
+
+.insta{background:var(--brand-soft)}
+.ig-head{display:flex;align-items:center;gap:16px;max-width:1140px;margin:0 auto 26px;padding:0 24px;flex-wrap:wrap}
+.ig-av{width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Parisienne',cursive;font-size:1.6rem;flex:none}
+.ig-meta b{font-size:1.05rem}
+.ig-meta .stats{display:flex;gap:18px;color:var(--muted);font-size:.88rem;margin-top:2px}
+.ig-meta .stats b{color:var(--ink);font-size:.88rem}
+.ig-follow{margin-left:auto}
+.carousel-wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 24px}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.ig-post{flex:0 0 260px;scroll-snap-align:start;aspect-ratio:1;border-radius:var(--radius);position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft));box-shadow:var(--shadow);cursor:pointer}
+.ig-post::after{content:"📷";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;opacity:.4}
+.ig-post .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(81,30,42,.85));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;opacity:0;transition:.25s;font-size:.85rem}
+.ig-post:hover .ov{opacity:1}
+.ig-post .ov .likes{font-weight:700;margin-bottom:4px}
+.car-btn{position:absolute;top:calc(50% - 18px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;font-size:1.1rem;color:var(--ink);z-index:5;display:flex;align-items:center;justify-content:center}
+.car-btn.prev{left:6px}.car-btn.next{right:6px}
+.car-btn:hover{background:var(--accent);color:#fff}
+
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tst-card{background:var(--surface);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.tst-card .stars{color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.tst-card p{font-size:1rem;margin-bottom:14px}
+.tst-card .who{font-weight:700;font-size:.9rem}
+.tst-card .who small{display:block;color:var(--muted);font-weight:400}
+
+.about{display:grid;grid-template-columns:.85fr 1fr;gap:50px;align-items:center}
+.about .ph{aspect-ratio:1;border-radius:var(--radius)}
+
+.band{background:var(--accent);color:#fff;text-align:center;border-radius:calc(var(--radius) + 8px);padding:56px 30px;max-width:1092px;margin-inline:auto}
+.band h2{font-size:clamp(2rem,4vw,2.9rem);color:#fff}
+.band p{opacity:.92;margin:10px auto 24px;max-width:520px}
+.band .btn-cta{background:#fff;color:var(--accent)}
+
+footer{background:var(--wine-deep);color:#F4E9E2;margin-top:78px;padding:54px 0 26px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.foot-grid .logo{color:#fff}
+footer h4{font-family:var(--body);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;opacity:.7;margin-bottom:14px}
+footer ul{list-style:none;line-height:2;opacity:.85;font-size:.92rem}
+.socials{display:flex;gap:12px;margin-top:16px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:.2s}
+.socials a:hover{background:rgba(255,255,255,.15)}
+.foot-base{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;text-align:center;font-size:.82rem;opacity:.6}
+
+.switch{position:fixed;z-index:200;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(43,20,28,.95);backdrop-filter:blur(12px);border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5);max-width:96vw}
+.switch .row{display:flex;gap:6px;align-items:center}
+.switch .grp{color:#fff;opacity:.55;font-family:'Mulish',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:0 8px 0 4px}
+.switch button{border:none;cursor:pointer;border-radius:10px;padding:8px 12px;font-size:.76rem;font-weight:700;font-family:'Mulish',sans-serif;color:#fff;background:transparent;display:flex;align-items:center;gap:7px;transition:.2s;white-space:nowrap}
+.switch button .sw{display:flex;gap:3px}
+.switch button .sw i{width:10px;height:10px;border-radius:50%;display:block}
+.switch button:hover{background:rgba(255,255,255,.1)}
+.switch button.active{background:rgba(255,255,255,.2)}
+.preview-note{background:#2B141C;color:#fff;text-align:center;font-size:.75rem;padding:6px;font-family:'Mulish',sans-serif;letter-spacing:.03em}
+
+@media(max-width:880px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .nav-links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--surface);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .hero-inner{grid-template-columns:1fr;gap:34px}.hero-art{height:320px}
+  .grid,.flav-grid,.tst-grid,.price-row{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}.about{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}
+  .car-btn{display:none}.switch .grp{display:none}
+}
+@media(max-width:520px){.grid,.flav-grid,.tst-grid,.price-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="preview-note">PREVIEW · one brand palette (sage + cherry-wine + cream) · 4 layout templates · placeholder photos &amp; logo to be swapped · switcher at bottom</div>
+
+<div class="topbar">🍒 Fratton, Portsmouth · Two weeks' notice for orders · Vegan &amp; gluten-free available</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Morellos Cakery">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M10.5 18 C 12 11.5, 14.5 9, 16 8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M21 19 C 19.5 12.5, 17.5 10, 16 8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M16 8.2 c 2.6 -2.8 6.2 -2 7.6 0.2 c -2.8 1.1 -5.6 0.7 -7.6 -0.2 z" fill="currentColor" opacity=".85"/>
+        <circle cx="10.5" cy="23" r="5.6" fill="currentColor"/>
+        <circle cx="21" cy="24" r="5" fill="currentColor" opacity=".8"/>
+      </svg>
+      Morellos
+    </a>
+    <nav class="nav-links" id="links">
+      <a href="#how">How it works</a>
+      <a href="#cakes">Cakes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#insta">Instagram</a>
+      <a href="#" class="btn btn-cta order-form-btn">Order Form →</a>
+    </nav>
+    <button class="hamburger" onclick="document.getElementById('links').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow fu d1">Handmade cakes, bakes &amp; treats</div>
+      <h1 class="fu d2">For the sweetest <span class="script">moments</span> in life</h1>
+      <p class="lede fu d3">Bespoke wedding, birthday &amp; celebration cakes, freshly baked to order in Southsea — with taste as the first priority.</p>
+      <div class="hero-cta fu d4">
+        <a href="#" class="btn btn-cta">Fill the order form →</a>
+        <a href="#cakes" class="btn btn-ghost">See the cakes</a>
+      </div>
+      <div class="trust fu d5">
+        <span><b>4.9</b> <span class="star">★★★★★</span> reviews</span>
+        <span><b>2,700+</b> on Instagram</span>
+        <span>Guide prices from <b>£45</b></span>
+      </div>
+    </div>
+    <div class="hero-art fu d3">
+      <div class="ph p1"></div>
+      <div class="ph p2"></div>
+      <div class="badge">Made fresh<b>to order</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Simple, stress-free ordering</div>
+      <h2>How ordering works</h2>
+      <p>Every cake is made to order — here's the easy three-step process.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Fill the order form</h3><p>Tell me your date, occasion, servings, flavour and any inspiration you have in mind.</p></div>
+      <div class="step"><div class="num">2</div><h3>I'll confirm &amp; quote</h3><p>I'll check I can take your date and reply with a tailored price for your exact design.</p></div>
+      <div class="step"><div class="num">3</div><h3>Secure your date</h3><p>Happy with the quote? Your deposit books your date into the diary — then I get baking.</p></div>
+    </div>
+    <div class="center-cta"><a href="#" class="btn btn-cta">Start your order →</a></div>
+  </div>
+</section>
+
+<section id="cakes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cakes, Bakes &amp; More</div>
+      <h2>Made for every celebration</h2>
+      <p>One consistent, mouth-watering photo style — so the whole gallery feels like one beautiful brand.</p>
+    </div>
+    <div class="cats">
+      <span class="chip on">All</span><span class="chip">Birthday</span><span class="chip">Wedding</span><span class="chip">Vintage Heart</span><span class="chip">Treat Boxes</span><span class="chip">Seasonal</span>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ph"></div><h3>Birthday Cakes</h3><span>Personalised &amp; bold</span></div>
+      <div class="card"><div class="ph"></div><h3>Wedding Cakes</h3><span>Tiered &amp; elegant</span></div>
+      <div class="card"><div class="ph"></div><h3>Vintage Heart</h3><span>Retro piped love-hearts</span></div>
+      <div class="card"><div class="ph"></div><h3>Celebration</h3><span>Any theme you like</span></div>
+      <div class="card"><div class="ph"></div><h3>Treat Boxes</h3><span>Weekly &amp; monthly</span></div>
+      <div class="card"><div class="ph"></div><h3>Seasonal</h3><span>Easter · Christmas</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing" style="background:var(--brand-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Guide prices</div>
+      <h2>Cakes to suit every budget</h2>
+      <p>Starting prices to help you plan — your final price is quoted to your exact design.</p>
+    </div>
+    <div class="price-row">
+      <div class="price-card"><div class="from">from</div><div class="amt">£45</div><div class="lbl">Mini Cakes</div><small>5" · 8 slices</small></div>
+      <div class="price-card"><div class="from">from</div><div class="amt">£50</div><div class="lbl">Tray Cakes</div><small>16 slices</small></div>
+      <div class="price-card"><div class="from">from</div><div class="amt">£65</div><div class="lbl">3-Layer Cakes</div><small>5" · 12–20 slices</small></div>
+      <div class="price-card"><div class="from">from</div><div class="amt">£130</div><div class="lbl">Two-Tier Cakes</div><small>45+ slices</small></div>
+    </div>
+    <p class="note-line">Pop your details in the order form and I'll send a tailored quote — it only takes a couple of minutes.</p>
+    <div class="center-cta"><a href="#" class="btn btn-cta">Go to the order form →</a></div>
+  </div>
+</section>
+
+<section id="flavours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quality flavours from around the world</div>
+      <h2>The Flavours</h2>
+      <p>Pretty cakes are nothing without a fantastic filling.</p>
+    </div>
+    <div class="flav-grid">
+      <div class="flav"><span class="dot"></span><div><b>Chocolate Fudge</b><small>Rich chocolate fudge icing</small></div></div>
+      <div class="flav"><span class="dot"></span><div><b>Vanilla &amp; Strawberry</b><small>With strawberry jam</small></div></div>
+      <div class="flav"><span class="dot"></span><div><b>White Choc &amp; Raspberry</b><small>Raspberry jam &amp; buttercream</small></div></div>
+      <div class="flav"><span class="dot"></span><div><b>Orange &amp; Lemon</b><small>Juicy citrus sponge</small></div></div>
+      <div class="flav"><span class="dot"></span><div><b>Black Forest Gateau</b><small>Cherry &amp; chocolate</small></div></div>
+      <div class="flav"><span class="dot"></span><div><b>Cherry Bakewell</b><small>Almond &amp; cherry</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="insta" class="insta">
+  <div class="sec-head">
+    <div class="eyebrow">@morelloscakery</div>
+    <h2>Fresh from the kitchen</h2>
+    <p>See the latest cakes on Instagram — this feed updates itself on the live site.</p>
+  </div>
+  <div class="ig-head">
+    <div class="ig-av">M</div>
+    <div class="ig-meta">
+      <b>morelloscakery</b>
+      <div class="stats"><span><b>1,182</b> posts</span><span><b>2,718</b> followers</span><span>Portsmouth 🍒</span></div>
+    </div>
+    <a href="#" class="ig-follow btn btn-cta">＋ Follow</a>
+  </div>
+  <div class="carousel-wrap">
+    <button class="car-btn prev" onclick="scrollCar(-1)">‹</button>
+    <button class="car-btn next" onclick="scrollCar(1)">›</button>
+    <div class="carousel" id="car">
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 214</span>Happy Birthday Eva 🌸</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 156</span>Vintage heart cake</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 302</span>Twenny Niiine 🎉</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 188</span>Black Forest gateau</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 241</span>Wedding tier · gold</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 173</span>Choc drip &amp; berries</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 129</span>Weekly treat box</div></div>
+      <div class="ig-post"><div class="ov"><span class="likes">♥ 267</span>Cherry Bakewell loaf</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Loved by locals</div>
+      <h2>Don't just take our word for it</h2>
+    </div>
+    <div class="tst-grid">
+      <div class="tst-card"><div class="stars">★★★★★</div><p>"Absolutely stunning cake and tasted even better than it looked. Nicola made my daughter's birthday so special."</p><div class="who">Sarah M.<small>Southsea</small></div></div>
+      <div class="tst-card"><div class="stars">★★★★★</div><p>"Our wedding cake was a showstopper. The order form made it so easy to tell her exactly what we wanted."</p><div class="who">James &amp; Priya<small>Portsmouth</small></div></div>
+      <div class="tst-card"><div class="stars">★★★★★</div><p>"Best cakes in Portsmouth, hands down. The vintage heart cake was everything."</p><div class="who">Leanne T.<small>Fratton</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="ph"></div>
+    <div>
+      <div class="eyebrow">Morellos &amp; Me</div>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);margin:10px 0 14px">Meet head baker Nicola</h2>
+      <p style="color:var(--muted);margin-bottom:14px">My passion for cakes started in my youth. After training and working at some of Portsmouth &amp; Southsea's finest cafés, I travelled the world, trained with an allergen-free specialist in London, and finally came home to start on my own.</p>
+      <p style="color:var(--muted)">Cherries have always been one of my favourite flavours — so the name Morello's Cakery was born. 🍒</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="band">
+    <h2>Ready to order your perfect cake?</h2>
+    <p>Fill out the order form with your idea, and I'll be in touch with a tailored quote to secure your date.</p>
+    <a href="#" class="btn btn-cta">Fill the order form →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#" class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M16 8.2 c 2.6 -2.8 6.2 -2 7.6 0.2 c -2.8 1.1 -5.6 0.7 -7.6 -0.2 z" fill="#fff" opacity=".8"/><circle cx="10.5" cy="23" r="5.6" fill="#fff"/><circle cx="21" cy="24" r="5" fill="#fff" opacity=".75"/></svg>Morellos</a>
+      <p style="opacity:.8;margin-top:12px;max-width:280px;font-size:.92rem">Handmade cakes, bakes &amp; treats — including vegan and gluten-free — based in Fratton, Portsmouth.</p>
+      <div class="socials"><a href="#">f</a><a href="#">◎</a></div>
+    </div>
+    <div><h4>Explore</h4><ul><li>How it works</li><li>Flavours &amp; Pricing</li><li>Order Form</li><li>Terms</li></ul></div>
+    <div><h4>Collection</h4><ul><li>Wed 10am–4pm</li><li>Sat 9am–11am</li><li>nicola@morelloscakery.co.uk</li></ul></div>
+  </div>
+  <div class="foot-base">Preview concept · ©2025 Morellos Cakery</div>
+</footer>
+
+<div class="switch">
+  <div class="row">
+    <span class="grp">Templates</span>
+    <button data-t="sage-classic" class="active" onclick="setT('sage-classic',this)"><span class="sw"><i style="background:#7FA897"></i><i style="background:#6B2737"></i><i style="background:#FAF6F0"></i></span>Classic</button>
+    <button data-t="sage-modern" onclick="setT('sage-modern',this)"><span class="sw"><i style="background:#6F9C8B"></i><i style="background:#732B3A"></i><i style="background:#F4F7F4"></i></span>Modern</button>
+    <button data-t="cherry-editorial" onclick="setT('cherry-editorial',this)"><span class="sw"><i style="background:#8AB0A1"></i><i style="background:#6B2737"></i><i style="background:#F6F1EC"></i></span>Editorial</button>
+    <button data-t="sage-airy" onclick="setT('sage-airy',this)"><span class="sw"><i style="background:#98C0B0"></i><i style="background:#7A3340"></i><i style="background:#FCFAF5"></i></span>Airy</button>
+  </div>
+</div>
+
+<script>
+function setT(t,el){
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.switch button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scrollCar(dir){document.getElementById('car').scrollBy({left:dir*560,behavior:'smooth'});}
+</script>
+</body>
+</html>
